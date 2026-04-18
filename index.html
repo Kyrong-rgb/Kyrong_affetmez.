@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>KYRONG</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial;
+  overflow:hidden;
+  color:white;
+}
+
+/* MATRIX */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-3;
+}
+
+/* TITLE */
+.title{
+  position:absolute;
+  top:4%;
+  width:100%;
+  text-align:center;
+  font-size:110px;
+}
+
+.glitch{
+  color:white;
+  text-shadow:0 0 10px white, 0 0 25px red;
+}
+
+/* TEXT */
+.container{
+  position:absolute;
+  top:22%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  width:80%;
+}
+
+.quote{
+  font-size:28px;
+  margin:20px 0;
+  color:#ccc;
+}
+
+/* BUTTONS */
+.buttons{
+  position:absolute;
+  bottom:28%;
+  width:100%;
+  text-align:center;
+}
+
+/* BASE BUTTON */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin:15px;
+  padding:18px 38px;
+  font-size:20px;
+  border-radius:15px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+/* IG GLOW */
+.insta{
+  background:linear-gradient(45deg,#ff004c,#ff7b00);
+  color:white;
+  box-shadow:0 0 10px #ff004c, 0 0 25px #ff7b00;
+  animation:instaPulse 1.6s infinite;
+}
+
+/* WP STRONG GREEN GLOW (FIX HERE) */
+.wp{
+  background:#00ff88;
+  color:black;
+  box-shadow:0 0 12px #00ff88, 0 0 30px #00ff88, 0 0 60px #00ff88;
+  animation:wpPulse 1.6s infinite;
+}
+
+/* IG PULSE */
+@keyframes instaPulse{
+  0%{box-shadow:0 0 10px #ff004c, 0 0 25px #ff7b00;}
+  50%{box-shadow:0 0 25px #ff004c, 0 0 60px #ff7b00;}
+  100%{box-shadow:0 0 10px #ff004c, 0 0 25px #ff7b00;}
+}
+
+/* WP PULSE (NOW REALLY VISIBLE) */
+@keyframes wpPulse{
+  0%{
+    box-shadow:0 0 10px #00ff88, 0 0 20px #00ff88;
+  }
+  50%{
+    box-shadow:0 0 35px #00ff88, 0 0 80px #00ff88;
+  }
+  100%{
+    box-shadow:0 0 10px #00ff88, 0 0 20px #00ff88;
+  }
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* FOOTER */
+.footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#bbb;
+  padding:6px 0;
+  background:rgba(0,0,0,0.6);
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="title">
+  <div class="glitch">KYRONG</div>
+</div>
+
+<div class="container">
+
+<div class="quote">
+"Yola başladıklarınızı yolda bulduklarınıza değişmeyin"
+</div>
+
+<div class="quote">
+"Zoru görünce kaçanlardan olmayın dalgasız denizde herkes kaptan"
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="https://instagram.com/hask.kayraa" class="btn insta">
+<i class="fab fa-instagram"></i> Main Acc
+</a>
+
+<a href="https://instagram.com/vd.mrt7.7" class="btn insta">
+<i class="fab fa-instagram"></i> Sanal Acc
+</a>
+
+<a href="https://wa.me/905362970149" class="btn wp">
+<i class="fab fa-whatsapp"></i> WhatsApp
+</a>
+
+</div>
+
+<div class="footer">@Kyrong_affetmez</div>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letters="01KYRONG01".split("");
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let i=0;i<columns;i++) drops[i]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#ff0000";
+  ctx.font=fontSize+"px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const text=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+    if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+      drops[i]=0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
